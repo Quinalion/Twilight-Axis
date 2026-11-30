@@ -205,7 +205,7 @@
 	if(stat != DEAD)
 		for(var/obj/item/organ/O as anything in internal_organs)
 			O.on_life()
-	else
+	else if(!in_consecrated_grave())
 		for(var/obj/item/organ/O as anything in internal_organs)
 			O.on_death()
 

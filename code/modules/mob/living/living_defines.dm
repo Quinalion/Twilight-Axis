@@ -235,6 +235,7 @@
 	var/tempatarget = null
 	var/pegleg = 0			//Handles check & slowdown for peglegs. Fuckin' bootleg, literally, but hey it at least works.
 	var/burialrited = FALSE
+	var/burial_words
 
 	/// Toggle delay for Specials, or really anything else that you don't want input spam to instantly cycle through.
 	var/toggle_delay = 1 SECONDS

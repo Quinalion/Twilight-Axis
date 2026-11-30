@@ -57,6 +57,10 @@
 	ZOMBIFICATION
 */
 /datum/component/rot/corpse/process()
+	var/mob/living/carbon/corpse = parent
+	if(corpse.in_consecrated_grave())
+		last_process = world.time
+		return
 	var/time_elapsed = last_process ? (world.time - last_process)/10 : 1
 	..()
 	if(has_world_trait(/datum/world_trait/pestra_mercy))

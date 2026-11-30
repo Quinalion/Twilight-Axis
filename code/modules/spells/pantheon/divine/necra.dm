@@ -889,7 +889,7 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 
 /obj/effect/proc_holder/spell/invoked/necras_sight
 	name = "Necra's Sight"
-	desc = "Mark a psycross or a grave marker, and peer through them."
+	desc = "Mark a psycross, a grave marker or a grave with a fitted headstone, and peer through them."
 	releasedrain = 30
 	chargetime = 0 SECONDS
 	recharge_time = 10 SECONDS
@@ -912,13 +912,13 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 	var/success
 	if(isobj(targets[1]))
 		var/obj/O = targets[1]
-		if((O.type in whitelisted_objects))
+		if(can_mark_object(O))
 			add_to_scry(O, user)
 			return TRUE
 	if(isturf(targets[1]))
 		var/turf/T = targets[1]
 		for(var/obj/O in T)
-			if((O.type in whitelisted_objects))
+			if(can_mark_object(O))
 				add_to_scry(O, user)
 				return TRUE
 		if(length(marked_objects))
@@ -930,6 +930,12 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 		return TRUE
 	revert_cast()
 	return FALSE
+
+/obj/effect/proc_holder/spell/invoked/necras_sight/proc/can_mark_object(obj/target)
+	if(target.type in whitelisted_objects)
+		return TRUE
+	var/obj/structure/closet/dirthole/grave = target
+	return istype(grave) && !grave.opened && grave.headstone
 
 #define GRAVE_SPY "grave_spy"
 
@@ -946,8 +952,8 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 	if(!choice)
 		return FALSE
 
-	var/obj/structure/gravemarker/spygrave = choices[choice]
-	if(!spygrave)
+	var/obj/spygrave = choices[choice]
+	if(!spygrave || !can_mark_object(spygrave))
 		return FALSE
 
 	// Add outline filter if missing

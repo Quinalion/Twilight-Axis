@@ -125,10 +125,12 @@
 		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_NOVICE,
+		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/masonry = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/magic/holy = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
-	) //practically only combat skills. Exchanges all of its homesteading (and even T1 Miracles!) for minor combat skills.
+	)
 
 /datum/outfit/job/roguetown/sexton/gravetender
 	allowed_patrons = list(/datum/patron/divine/necra)
@@ -146,10 +148,11 @@
 	neck = /obj/item/clothing/neck/roguetown/psicross/silver/necra //thematic
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
 	backl = /obj/item/storage/backpack/rogue/satchel
-	backr = /obj/item/rogueweapon/shovel/silver //Not pre-blessed, mind you
+	backr = /obj/item/rogueweapon/shovel/silver/necran
 	beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow //main tool of defense
 	beltr = /obj/item/quiver/bolt/light
 	backpack_contents = list(
+		/obj/item/book/rogue/necra = 1,
 		/obj/item/burial_shroud = 2, //easier retrievals
 		/obj/item/storage/keyring/acolyte = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,

@@ -611,3 +611,36 @@
 		var/obj/item/bodybag/B = foldedbag_instance || new foldedbag_path
 		usr.put_in_hands(B)
 		qdel(src)
+
+/obj/item/rogueweapon/shovel/silver/necran
+	name = "necran battle shovel"
+	desc = "A heavy silver shovel issued to the Undermaiden's gravetenders."
+	icon = 'icons/roguetown/weapons/battleshovel64.dmi'
+	icon_state = "battleshovel"
+	pixel_x = -16
+	pixel_y = -16
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	bigboy = TRUE
+	gripsprite = TRUE
+	dropshrink = 0.75
+	grid_width = 64
+	slot_flags = ITEM_SLOT_BACK
+	wlength = WLENGTH_GREAT
+	force = 18
+	force_wielded = 26
+	gripped_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel, /datum/intent/axe/chop/long)
+
+/obj/item/rogueweapon/shovel/silver/necran/ComponentInitialize()
+	AddComponent(/datum/component/silverbless, pre_blessed = BLESSING_TENNITE, silver_type = SILVER_TENNITE)
+
+/obj/item/rogueweapon/shovel/silver/necran/update_icon()
+	. = ..()
+	update_transform()
+
+/obj/item/rogueweapon/shovel/silver/necran/update_transform()
+	var/previous_state = override_state
+	if(heldclod)
+		override_state = "dirtbattleshovel"
+	. = ..()
+	override_state = previous_state

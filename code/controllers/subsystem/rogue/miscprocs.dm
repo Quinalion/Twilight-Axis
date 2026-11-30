@@ -64,12 +64,14 @@
 	STOP_PROCESSING(SSobj, src)
 
 /datum/devotion/process()
-	if(!passive_devotion_gain && !passive_progression_gain)
+	var/grave_gain = grave_devotion_gain()
+	if(!passive_devotion_gain && !passive_progression_gain && !grave_gain)
 		return PROCESS_KILL
 	var/devotion_multiplier = 1
 	if(holder?.mind)
 		devotion_multiplier += (holder.get_skill_level(/datum/skill/magic/holy) / SKILL_LEVEL_LEGENDARY)
-	update_devotion((passive_devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
+	var/devotion_gain = passive_devotion_gain * devotion_multiplier + grave_gain * (SSobj.wait / (1 SECONDS))
+	update_devotion(devotion_gain, passive_progression_gain * devotion_multiplier, silent = TRUE)
 
 /datum/devotion/proc/check_devotion(obj/effect/proc_holder/spell/spell)
 	if(devotion - spell.devotion_cost < 0)
@@ -175,6 +177,8 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 	if(passive_gain)
 		passive_devotion_gain = passive_gain
 		passive_progression_gain = passive_gain
+		START_PROCESSING(SSobj, src)
+	if(grave_devotion_gain())
 		START_PROCESSING(SSobj, src)
 	if(start_maxed)		//Mainly for Acolytes & Bishops
 		max_devotion = CLERIC_REQ_4

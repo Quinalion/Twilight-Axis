@@ -8,6 +8,15 @@
 	var/mutable_appearance/abovemob
 	var/turf/open/floor/rogue/dirt/mastert
 	var/faildirt = 0
+	var/consecrated = FALSE
+	var/grave_quality = 0
+	var/devotion_contribution = 0
+	var/preplaced_burial = FALSE
+	var/bloomed = FALSE
+	var/obj/item/gravedecor/headstone/headstone
+	var/obj/item/gravedecor/grave_fence
+	var/list/grave_epitaphs
+	var/list/grave_overlays = list()
 	mob_storage_capacity = 3
 	allow_dense = TRUE
 	opened = TRUE
@@ -70,7 +79,36 @@
 
 /obj/structure/closet/dirthole/closed/loot/Initialize(mapload)
 	. = ..()
-	lootroll = rand(1,6)
+	if(mapload && istype(get_area(src), /area/rogue/outdoors/exposed/church))
+		return INITIALIZE_HINT_LATELOAD
+	lootroll = rand(1, 6)
+
+/obj/structure/closet/dirthole/closed/loot/LateInitialize()
+	. = ..()
+	if(length(contents))
+		return
+	preplaced_burial = TRUE
+	hole_looted = TRUE
+	consecrated = TRUE
+	var/mob/living/carbon/human/body = new(src)
+	body.equipOutfit(/datum/outfit/graveyard_burial)
+	body.death(nocutscene = TRUE)
+	body.buried = TRUE
+	body.funeral = TRUE
+	body.burialrited = TRUE
+	var/headstone_type = pick(/obj/item/gravedecor/headstone/crude, /obj/item/gravedecor/headstone, /obj/item/gravedecor/headstone/necra)
+	headstone = new headstone_type()
+	if(headstone.quality > 1)
+		grave_fence = new /obj/item/gravedecor/fence/block()
+	grave_epitaphs = list()
+	grave_epitaphs[body.real_name] = null
+	refresh_grave()
+
+/datum/outfit/graveyard_burial
+	name = "Graveyard burial"
+	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/brown
+	pants = /obj/item/clothing/under/roguetown/trou
+	mouth = /obj/item/roguecoin/copper
 
 /obj/structure/closet/dirthole/closed/loot/open()
 	if(!hole_looted)
@@ -94,6 +132,8 @@
 
 /obj/structure/closet/dirthole/closed/loot/examine(mob/user)
 	. = ..()
+	if(hole_looted)
+		return
 	if(HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))
 		if(lootroll % 2)
 			. += span_warning("Better let this one sleep.")
@@ -117,46 +157,28 @@
 
 /obj/structure/closet/dirthole/attack_hand(mob/living/user)
 	. = ..()
-	if(!HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))
+	if(!HAS_TRAIT(user, TRAIT_SOUL_EXAMINE) || stage != 4 || opened || consecrated)
 		return
 
-	var/atom/movable/coffin = src
-	var/list/valid_corpses = list()
-	var/has_consecrated = FALSE
-
-	// --- scan + classify ---
-	for(var/mob/living/corpse in coffin)
-		if(!corpse || QDELETED(corpse))
-			continue
-
+	var/list/valid_corpses = buried_bodies()
+	for(var/mob/living/corpse as anything in valid_corpses)
 		if(corpse.stat != DEAD)
-			to_chat(user, "This grave is restless with lyfe, as if its denizen is not dead.")
+			to_chat(user, span_warning("This grave is restless with lyfe."))
 			return
 
-		if(corpse.burialrited)
-			has_consecrated = TRUE
-			continue
-
-		valid_corpses += corpse
-
-	// --- nothing to do ---
 	if(!length(valid_corpses))
-		if(has_consecrated)
-			to_chat(user, "You feel a comforting stillness. All within are already consecrated.")
-		else
-			to_chat(user, "There is nothing here to consecrate.")
+		to_chat(user, span_notice("There is no one here to lay to rest."))
 		return
-
-	// --- ritual start ---
-	if(has_consecrated)
-		to_chat(user, "Some within already rest. I shall tend to the remaining souls.")
-	else
-		to_chat(user, "I begin my burial rites...")
-
-	if(!do_after(user, 50))
+	to_chat(user, span_notice("I begin my burial rites..."))
+	if(!do_after(user, 5 SECONDS, src) || opened || consecrated)
 		return
+	valid_corpses = buried_bodies()
+	if(!length(valid_corpses))
+		return
+	for(var/mob/living/corpse as anything in valid_corpses)
+		if(corpse.stat != DEAD)
+			return
 
-	// --- prayer (once) ---
 	var/list/necra_prayers = list(
 		"#Rest thy soul for all aeon within Necra's embrace!",
 		"#May the Undermaiden cradle thee beyond the veil.",
@@ -192,23 +214,29 @@
 
 	user.say(pick(necra_prayers))
 
-	var/count = length(valid_corpses)
-
-	to_chat(user, "I have extracted [count] strand\s of luxthread, proof of passing.")
+	var/thread_count = 0
+	for(var/mob/living/corpse as anything in valid_corpses)
+		if(corpse.burialrited)
+			continue
+		corpse.burialrited = TRUE
+		thread_count++
+	if(thread_count)
+		to_chat(user, span_notice("I have extracted [thread_count] strand\s of luxthread, proof of passing."))
+		for(var/thread in 1 to thread_count)
+			new /obj/item/soulthread(get_turf(user))
 	playsound(user, 'sound/misc/bellold.ogg', 20)
 
-	// --- apply burial rites ---
-	for(var/mob/living/corpse in valid_corpses)
-		corpse.burialrited = TRUE
-
-	// --- spawn rewards ---
-	for(var/i = 1 to count)
-		new /obj/item/soulthread(get_turf(user))
-
+	consecrate_grave(user, valid_corpses)
 	SEND_SIGNAL(user, COMSIG_GRAVE_CONSECRATED, src)
 	record_round_statistic(STATS_GRAVES_CONSECRATED)
 
 /obj/structure/closet/dirthole/attackby(obj/item/attacking_item, mob/user, params)
+	if(istype(attacking_item, /obj/item/gravedecor) && stage == 4 && !opened && !user.cmode)
+		install_grave_decoration(attacking_item, user)
+		return
+	if(headstone && !opened && !user.cmode && can_engrave_headstone(attacking_item))
+		headstone.engrave_headstone(attacking_item, user, src)
+		return
 	if(!istype(attacking_item, /obj/item/rogueweapon/shovel))
 		return ..()
 	var/obj/item/rogueweapon/shovel/attacking_shovel = attacking_item
@@ -273,18 +301,25 @@
 			else
 				stage++
 		if(stage == 4)
+			var/was_consecrated = consecrated
+			if(was_consecrated)
+				curse_grave_robber(user)
+				record_featured_stat(FEATURED_STATS_CRIMINALS, user)
+				record_round_statistic(STATS_GRAVES_ROBBED)
 			stage = 3
 			climb_offset = 0
 			locked = FALSE
 			open()
-			for(var/obj/structure/gravemarker/G in loc)
+			for(var/obj/structure/gravemarker/marker in loc)
+				qdel(marker)
+				if(was_consecrated)
+					continue
 				record_featured_stat(FEATURED_STATS_CRIMINALS, user)
 				record_round_statistic(STATS_GRAVES_ROBBED)
-				qdel(G)
 				if(isliving(user))
-					var/mob/living/L = user
-					if(!HAS_TRAIT(L, TRAIT_GRAVEROBBER))
-						L.apply_status_effect(/datum/status_effect/debuff/cursed)
+					var/mob/living/robber = user
+					if(!HAS_TRAIT(robber, TRAIT_GRAVEROBBER))
+						robber.apply_status_effect(/datum/status_effect/debuff/cursed)
 		update_icon()
 		attacking_shovel.heldclod = new(attacking_shovel)
 		attacking_shovel.update_icon()
@@ -352,30 +387,27 @@
 	if(!opened || !can_close(user))
 		return FALSE
 	take_contents()
-	for(var/mob/A in contents)
-		if((A.stat) && (istype(A, /mob/living/carbon/human)))
-			var/mob/living/carbon/human/B = A
-			B.buried = TRUE
-	for(var/obj/structure/closet/crate/coffin/C in contents)
-		for(var/mob/living/carbon/human/D in C.contents)
-			D.buried = TRUE
+	for(var/mob/living/carbon/human/body in buried_bodies())
+		if(body.stat == DEAD)
+			body.buried = TRUE
 	opened = FALSE
-//	update_icon()
+	refresh_grave()
 	return TRUE
 
 /obj/structure/closet/dirthole/dump_contents()
-	for(var/mob/A in contents)
-		if((istype(A, /mob/living/carbon/human)))
-			var/mob/living/carbon/human/B = A
-			B.buried = FALSE
+	for(var/mob/living/carbon/human/body in buried_bodies())
+		body.buried = FALSE
 	..()
 
 /obj/structure/closet/dirthole/open(mob/living/user)
 	if(opened)
 		return
 	opened = TRUE
+	consecrated = FALSE
+	preplaced_burial = FALSE
+	grave_epitaphs = null
 	dump_contents()
-	update_icon()
+	refresh_grave()
 	return 1
 
 
@@ -397,7 +429,27 @@
 			name = "grave"
 			icon_state = "gravecovered"
 			can_buckle = FALSE
+	if(length(grave_overlays))
+		cut_overlay(grave_overlays)
+		grave_overlays.Cut()
 	update_abovemob()
+	if(stage < 3)
+		return
+	if(consecrated)
+		var/grade = 1
+		switch(grave_quality)
+			if(4 to 6)
+				grade = 2
+			if(7 to 9)
+				grade = 3
+			if(10)
+				grade = 4
+		grave_overlays += mutable_appearance('icons/turf/grave.dmi', "consecration[grade]", 2.92)
+	if(headstone)
+		grave_overlays += mutable_appearance('icons/turf/grave.dmi', headstone.icon_state, 2.91)
+	if(grave_fence)
+		grave_overlays += mutable_appearance('icons/turf/grave.dmi', grave_fence.icon_state, 2.90)
+	add_overlay(grave_overlays)
 
 /obj/structure/closet/dirthole/Initialize(mapload)
 	abovemob = mutable_appearance('icons/turf/roguefloor.dmi', "grave_above")
@@ -427,6 +479,16 @@
 	return ..()
 
 /obj/structure/closet/dirthole/Destroy()
+	GLOB.grave_devotion = max(0, GLOB.grave_devotion - devotion_contribution)
+	var/turf/ground = get_turf(src)
+	if(ground)
+		headstone?.forceMove(ground)
+		grave_fence?.forceMove(ground)
+	else
+		qdel(headstone)
+		qdel(grave_fence)
+	headstone = null
+	grave_fence = null
 	QDEL_NULL(abovemob)
 	if(mastert && mastert.holie == src)
 		mastert.holie = null
