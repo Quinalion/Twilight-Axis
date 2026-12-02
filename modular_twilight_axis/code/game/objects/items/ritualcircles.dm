@@ -342,7 +342,7 @@
 
 /proc/ta_select_zizo_armor(mob/living/user, atom/anchor)
 	var/list/armor_options = list(
-		"Avantyne Light Armor" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/clothes/cursed_armor/zlighticon.dmi', icon_state = "zlbrigantine"),
+		"Avantyne Light Armor" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/cursed_armor/zlighticon.dmi', icon_state = "zlbrigantine"),
 		"Avantyne Half-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplatechest_med"),
 		"Avantyne Full-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplate"),
 	)
@@ -365,14 +365,14 @@
 		if(/datum/patron/inhumen/zizo)
 			weapon_options = list(
 				"Avantyne Longsword" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizosword"),
-				"Cursed Greatsword" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "zgtsword"),
+				"Cursed Greatsword" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi', icon_state = "zgtsword"),
 				"Avantyne Sword and Shield" = image(icon = 'icons/roguetown/weapons/swords32.dmi', icon_state = "zizoarming"),
 				"Avantyne Rapier" = image(icon = 'icons/roguetown/weapons/swords64.dmi', icon_state = "zizorapier"),
-				"Cursed Axe and Shield" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi', icon_state = "Zaxe"),
-				"Cursed Greataxe" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Ztaxe"),
-				"Cursed Spear" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Zspear"),
-				"Cursed Glaive" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone_twoh.dmi', icon_state = "Zglaive"),
-				"Cursed Mace and Shield" = image(icon = 'modular_twilight_axis/code/modules/roguetown/rogueantagonists/zizo_cult/sprites/zizo_weapone.dmi', icon_state = "Zmaul"),
+				"Cursed Axe and Shield" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon32.dmi', icon_state = "battle_axe"),
+				"Cursed Greataxe" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi', icon_state = "greataxe"),
+				"Cursed Spear" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi', icon_state = "Zspear"),
+				"Cursed Glaive" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi', icon_state = "Zglaive"),
+				"Cursed Mace and Shield" = image(icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon32.dmi', icon_state = "mace"),
 			)
 		if(/datum/patron/inhumen/graggar)
 			weapon_options = list(

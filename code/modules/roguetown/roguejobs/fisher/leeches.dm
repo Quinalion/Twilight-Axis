@@ -130,6 +130,8 @@
 /obj/item/natural/worms/leech/on_embed(obj/item/bodypart/bp)
 	if(bp.owner)
 		host = bp.owner
+		if(ishuman(host)) // TA EDIT START
+			fed_from = host // TA EDIT END
 		START_PROCESSING(SSobj, src)
 
 /obj/item/natural/worms/leech/examine(mob/user)
