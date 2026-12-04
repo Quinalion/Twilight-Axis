@@ -121,9 +121,9 @@
 		if(!HAS_TRAIT(H, TRAIT_NOHUNGER))
 			H.adjust_hydration(hydration)
 		if(M.blood_volume < BLOOD_VOLUME_NORMAL)
-			// TA EDIT START
-			M.blood_volume = min(M.blood_volume + (has_world_trait(/datum/world_trait/zizo_blood) && !is_zizo(H) ? 2 : WATER_BLOOD_RESTORE), BLOOD_VOLUME_NORMAL)
-			// TA EDIT END
+			M.blood_volume = min(M.blood_volume+WATER_BLOOD_RESTORE, BLOOD_VOLUME_NORMAL)
+		if(M.bodytemperature > BODYTEMP_NORMAL_MIN + 5) // TA EDIT
+			M.adjust_bodytemperature(-5) // TA EDIT
 	..()
 #undef WATER_BLOOD_RESTORE
 
@@ -307,6 +307,10 @@
 	if(method == TOUCH)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.SoakMob(FULL_BODY)
+	if(method == TOUCH || method == VAPOR || method == PATCH) // TA EDIT
+		var/cooling = min(reac_volume * (100 / 120), max(0, M.bodytemperature - BODYTEMP_COLD_LEVEL_ONE_MAX)) // TA EDIT
+		if(cooling > 0) // TA EDIT
+			M.adjust_bodytemperature(-cooling) // TA EDIT
 //		for(var/obj/effect/decal/cleanable/blood/target in M)
 //			qdel(target)
 	..()
