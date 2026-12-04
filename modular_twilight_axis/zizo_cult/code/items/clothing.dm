@@ -82,7 +82,7 @@
 	item_state = "zcoatofplates"
 	max_integrity = 600
 	armor = list("blunt" = DR_HEAVY, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_HEAVY, "piercing" = DBLOCK_HEAVY, "fire" = DR_NONE, "bullet" = DR_HEAVY)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = 'modular_twilight_axis/zizo_cult/icons/mob/cursed_armor/zheavysleeves.dmi'
 	boobed = FALSE
@@ -109,7 +109,7 @@
 	item_state = "zbrigantine"
 	max_integrity = 450
 	armor = list("blunt" = DR_HEAVY, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_HEAVY, "piercing" = DBLOCK_HEAVY, "fire" = DR_NONE, "bullet" = DR_HEAVY)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = 'modular_twilight_axis/zizo_cult/icons/mob/cursed_armor/zmediumsleeves.dmi'
 	boobed = FALSE
@@ -136,7 +136,7 @@
 	item_state = "zhauberk"
 	max_integrity = 400
 	armor = list("blunt" = DR_HEAVY, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_HEAVY, "piercing" = DBLOCK_MEDIUM, "fire" = DR_NONE, "bullet" = DR_MEDIUM)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = 'modular_twilight_axis/zizo_cult/icons/mob/cursed_armor/zmediumsleeves.dmi'
 	boobed = FALSE
@@ -160,7 +160,7 @@
 	item_state = "zpants"
 	max_integrity = 400
 	armor = list("blunt" = DR_HEAVY, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_HEAVY, "piercing" = DBLOCK_MEDIUM, "fire" = DR_NONE, "bullet" = DR_MEDIUM)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = null
 
@@ -180,7 +180,7 @@
 	item_state = "zlbrigantine"
 	max_integrity = 325
 	armor = ARMOR_BRIGANDINE
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = null
 	boobed = TRUE
@@ -207,7 +207,7 @@
 	item_state = "zhaubergeon"
 	max_integrity = 325
 	armor = ARMOR_MAILLE
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = 'modular_twilight_axis/zizo_cult/icons/mob/cursed_armor/zlightsleeves.dmi'
 	boobed = TRUE
@@ -231,7 +231,7 @@
 	item_state = "zbpants"
 	max_integrity = 275
 	armor = ARMOR_BRIGANDINE
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	sleeved = null
 
@@ -251,7 +251,7 @@
 	item_state = "zgorget"
 	max_integrity = 450
 	armor = list("blunt" = DR_MEDIUM, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_HEAVY, "piercing" = DBLOCK_HEAVY, "fire" = DR_NONE, "bullet" = DR_HEAVY)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 
 /obj/item/clothing/neck/roguetown/gorget/steel/cult/Initialize(mapload, ...)
@@ -270,7 +270,7 @@
 	item_state = "zcoif"
 	max_integrity = 350
 	armor = ARMOR_MAILLE
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	sellprice = 0
 	body_parts_covered = NECK|MOUTH|NOSE|HAIR|EARS|HEAD
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT

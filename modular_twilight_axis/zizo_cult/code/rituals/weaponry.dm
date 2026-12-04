@@ -14,7 +14,7 @@
 	e_req = /obj/item/scrap
 
 /datum/ritual/weaponary/zingot
-	outputs = list(/obj/item/ingot/steel/zizo)
+	outputs = list(/obj/item/ingot/avantyne/cursed)
 	name = "Create Corrupted Avantyne Wafer"
 	description = "Transform a steel ingot and four bones into a corrupted avantyne wafer."
 	center_requirement = /obj/item/ingot/steel
@@ -52,7 +52,7 @@
 	description = "Transform a dagger and a corrupted avantyne wafer into a corrupted avantyne dagger."
 	center_requirement = /obj/item/rogueweapon/huntingknife/idagger
 
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonweapon
 	outputs = list(/obj/item/rogueweapon/sword/long/zizo/cult)
@@ -60,8 +60,8 @@
 	description = "Transform a longsword and two corrupted avantyne wafers into a corrupted avantyne longsword."
 	center_requirement = /obj/item/rogueweapon/sword/long
 
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonaxe
 	outputs = list(/obj/item/rogueweapon/stoneaxe/battle/zizo)
@@ -69,7 +69,7 @@
 	description = "Transform a stone axe and a corrupted avantyne wafer into a corrupted avantyne battle axe."
 	center_requirement = /obj/item/rogueweapon/stoneaxe
 
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonegreataxe
 	outputs = list(/obj/item/rogueweapon/greataxe/steel/doublehead/zizo)
@@ -77,7 +77,7 @@
 	description = "Transform a corrupted avantyne battle axe and a corrupted avantyne wafer into a corrupted avantyne double-headed greataxe."
 	center_requirement = /obj/item/rogueweapon/stoneaxe/battle/zizo
 
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonasword
 	outputs = list(/obj/item/rogueweapon/sword/sabre/zizo)
@@ -85,7 +85,7 @@
 	description = "Transform a sword and a corrupted avantyne wafer into a corrupted avantyne sabre."
 	center_requirement = /obj/item/rogueweapon/sword
 
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonmace
 	outputs = list(/obj/item/rogueweapon/mace/steel/zizo)
@@ -93,7 +93,7 @@
 	description = "Transform a mace and a corrupted avantyne wafer into a corrupted avantyne mace."
 	center_requirement = /obj/item/rogueweapon/mace
 
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonshield
 	outputs = list(/obj/item/rogueweapon/shield/tower/zizo)
@@ -101,8 +101,8 @@
 	description = "Transform a tower shield and two corrupted avantyne wafers into a corrupted avantyne tower shield."
 	center_requirement = /obj/item/rogueweapon/shield/tower
 
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 
 /datum/ritual/weaponary/summonneant
 	outputs = list(/obj/item/rogueweapon/zizo/neant)
@@ -110,8 +110,8 @@
 	description = "Transform a scythe, two corrupted avantyne wafers, lux and a bone into a corrupted avantyne scythe that fires projectiles."
 	center_requirement = /obj/item/rogueweapon/scythe
 
-	w_req = /obj/item/ingot/steel/zizo
-	e_req = /obj/item/ingot/steel/zizo
+	w_req = /obj/item/ingot/avantyne/cursed
+	e_req = /obj/item/ingot/avantyne/cursed
 	n_req = /obj/item/reagent_containers/lux
 	s_req = /obj/item/natural/bone
 
@@ -127,9 +127,9 @@
 	name = "Corrupt Coat of Plates"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine/heavy
-	n_req = /obj/item/ingot/steel/zizo
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/cult)
 	crafting_effects = TRUE
 
@@ -137,8 +137,8 @@
 	name = "Corrupt Brigandine"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/cult)
 	crafting_effects = TRUE
 
@@ -146,8 +146,8 @@
 	name = "Corrupt Hauberk"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/cult)
 	crafting_effects = TRUE
 
@@ -155,7 +155,7 @@
 	name = "Corrupt Chain Chausses"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/under/roguetown/chainlegs
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/under/roguetown/chainlegs/cult)
 	crafting_effects = TRUE
 
@@ -163,7 +163,7 @@
 	name = "Corrupt Light Brigandine"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine/light
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/light/cult)
 	crafting_effects = TRUE
 
@@ -171,7 +171,7 @@
 	name = "Corrupt Besilked Haubergeon"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/suit/roguetown/armor/chainmail/besilked
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/suit/roguetown/armor/chainmail/besilked/cult)
 	crafting_effects = TRUE
 
@@ -179,7 +179,7 @@
 	name = "Corrupt Brigandine Chausses"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/under/roguetown/brigandinelegs
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/under/roguetown/brigandinelegs/cult)
 	crafting_effects = TRUE
 
@@ -187,7 +187,7 @@
 	name = "Corrupt Gorget"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/neck/roguetown/gorget/steel
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/neck/roguetown/gorget/steel/cult)
 	crafting_effects = TRUE
 
@@ -195,7 +195,7 @@
 	name = "Corrupt Chain Coif"
 	description = "Reforge this armor in corrupted avantyne."
 	center_requirement = /obj/item/clothing/neck/roguetown/chaincoif/full
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/clothing/neck/roguetown/chaincoif/cult)
 	crafting_effects = TRUE
 
@@ -203,7 +203,7 @@
 	name = "Corrupt Spear"
 	description = "Reforge this weapon in corrupted avantyne."
 	center_requirement = /obj/item/rogueweapon/spear
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/rogueweapon/spear/zizo)
 	crafting_effects = TRUE
 
@@ -211,7 +211,7 @@
 	name = "Corrupt Glaive"
 	description = "Reforge this weapon in corrupted avantyne."
 	center_requirement = /obj/item/rogueweapon/halberd/glaive
-	n_req = /obj/item/ingot/steel/zizo
+	n_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/rogueweapon/halberd/glaive/zizo)
 	crafting_effects = TRUE
 
@@ -219,7 +219,7 @@
 	name = "Corrupt Greatsword"
 	description = "Reforge this weapon in corrupted avantyne."
 	center_requirement = /obj/item/rogueweapon/greatsword
-	e_req = /obj/item/ingot/steel/zizo
-	w_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/avantyne/cursed
+	w_req = /obj/item/ingot/avantyne/cursed
 	outputs = list(/obj/item/rogueweapon/greatsword/zizo)
 	crafting_effects = TRUE

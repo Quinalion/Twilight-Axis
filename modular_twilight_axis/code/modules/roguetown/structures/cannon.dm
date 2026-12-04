@@ -11,7 +11,7 @@
 /datum/anvil_recipe/weapons/steel/cannon_zizo
 	name = "Cannon (+2 Steel, +2 Small Log)"
 	additional_items = list(/obj/item/ingot/steel, /obj/item/ingot/steel, /obj/item/grown/log/tree/small, /obj/item/grown/log/tree/small,)
-	req_bar = 	/obj/item/ingot/steel/zizo
+	req_bar = 	/obj/item/ingot/avantyne/cursed
 	created_item = /obj/structure/cannon
 	display_category = ITEM_CAT_WEAPONS_SWORDS
 	craftdiff = 3

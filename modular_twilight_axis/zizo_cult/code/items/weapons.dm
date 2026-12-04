@@ -167,7 +167,7 @@
 	max_blade_int = 300
 	max_integrity = 300
 	force = 23
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 
 /obj/item/rogueweapon/sword/sabre/zizo/Initialize(mapload, ...)
 	. = ..()
@@ -186,7 +186,7 @@
 	wdefense = 5
 	icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon32.dmi'
 	icon_state = "dagger"
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/cursed/Initialize(mapload, ...)
 	. = ..()
@@ -205,7 +205,7 @@
 	max_integrity = 300
 	possible_item_intents = list(/datum/intent/axe/cut/cult, /datum/intent/axe/chop/cult, /datum/intent/axe/bash/battle)
 	gripped_intents = list(/datum/intent/axe/cut/cult, /datum/intent/axe/chop/cult, /datum/intent/axe/chop/heavy, /datum/intent/axe/bash/battle)
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	force = 28
 	force_wielded = 32
 
@@ -259,7 +259,7 @@
 	wdefense = 12
 	coverage = 85
 	max_integrity = 350
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 
 /obj/item/rogueweapon/shield/tower/zizo/Initialize(mapload, ...)
 	. = ..()
@@ -277,7 +277,7 @@
 	force_wielded = 35
 	wdefense = 6
 	max_blade_int = 350
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	special = /datum/special_intent/zizo_soul_piercer
 
 /obj/item/rogueweapon/spear/zizo/Initialize(mapload, ...)
@@ -317,7 +317,7 @@
 	force_wielded = 30
 	wdefense = 5
 	max_blade_int = 400
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 	special = /datum/special_intent/zizo_reaping_crescent
 
 /obj/item/rogueweapon/halberd/glaive/zizo/Initialize(mapload, ...)
@@ -341,7 +341,7 @@
 	sellprice = 80
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/rend, /datum/intent/sword/chop)
 	special = /datum/special_intent/zizo_ruinous_verdict
-	smeltresult = /obj/item/ingot/steel/zizo
+	smeltresult = /obj/item/ingot/avantyne/cursed
 
 /obj/item/rogueweapon/greatsword/zizo/Initialize(mapload, ...)
 	. = ..()
