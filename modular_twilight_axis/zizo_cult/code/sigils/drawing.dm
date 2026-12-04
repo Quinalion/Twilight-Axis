@@ -47,7 +47,7 @@
 
 /mob/living/carbon/human/proc/draw_sigil()
 	set name = "Draw Sigil"
-	set category = "ZIZO"
+	set category = "RoleUnique.Cleric"
 	if(!can_draw_sigil())
 		return
 

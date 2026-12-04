@@ -198,7 +198,7 @@
 /datum/ritual/servantry/luxstol/invoke(mob/living/user, turf/center)
 	var/mob/living/carbon/human/target = get_target()
 	var/greater = FALSE
-	if(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYTOUCHED))
+	if(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYBOUND))
 		new /obj/item/reagent_containers/lux_moss(center)
 	else if(isaasimar(target))
 		new /obj/item/reagent_containers/lux(center)

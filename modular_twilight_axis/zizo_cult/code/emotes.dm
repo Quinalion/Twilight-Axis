@@ -25,7 +25,7 @@
 /datum/emote/living/carbon/human/praise/run_emote(mob/living/user, params, type_override, intentional, targetted, animal, quiet = FALSE)
 	. = ..()
 	if(.)
-		record_round_statistic(STATS_ZIZO_PRAISED)
+		record_round_statistic(STATS_ZIZO_SAID)
 
 /mob/living/carbon/human/proc/emote_praise()
 	set name = TA_EMOTE_NAME_EMOTE_PRAISE

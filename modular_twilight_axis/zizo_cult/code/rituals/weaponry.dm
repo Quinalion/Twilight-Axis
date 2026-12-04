@@ -25,7 +25,7 @@
 	w_req = /obj/item/natural/bone
 
 /datum/ritual/weaponary/cross
-	outputs = list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult)
+	outputs = list(/obj/item/clothing/neck/roguetown/psicross/inhumen/cult)
 	success_message = "The inverted cross drinks the light. Her work guards the faithful."
 	name = "Corrupt Psycross"
 	description = "Transform a psycross and four bones into a protective corrupted avantyne inverted psycross."
@@ -37,11 +37,11 @@
 	e_req = /obj/item/natural/bone
 
 /datum/ritual/weaponary/repaircross
-	outputs = list(/obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult)
+	outputs = list(/obj/item/clothing/neck/roguetown/psicross/inhumen/cult)
 	success_message = "The fractured cross is made whole. Its dark blessing endures."
 	name = "Restore Corrupted Psycross"
 	description = "Replace an corrupted avantyne inverted psycross with a new one at full integrity."
-	center_requirement = /obj/item/clothing/neck/roguetown/psicross/inhumen/aalloy/cult
+	center_requirement = /obj/item/clothing/neck/roguetown/psicross/inhumen/cult
 
 	w_req = /obj/item/natural/bone
 	e_req = /obj/item/natural/bone
@@ -122,3 +122,104 @@
 	center_requirement = /obj/item/natural/cloth
 
 	n_req = /obj/item/natural/hide
+
+/datum/ritual/weaponry/cult_zcoatofplates
+	name = "Corrupt Coat of Plates"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine/heavy
+	n_req = /obj/item/ingot/steel/zizo
+	e_req = /obj/item/ingot/steel/zizo
+	w_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zbrigantine
+	name = "Corrupt Brigandine"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine
+	e_req = /obj/item/ingot/steel/zizo
+	w_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zhauberk
+	name = "Corrupt Hauberk"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	e_req = /obj/item/ingot/steel/zizo
+	w_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zpants
+	name = "Corrupt Chain Chausses"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/under/roguetown/chainlegs
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/under/roguetown/chainlegs/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zlbrigantine
+	name = "Corrupt Light Brigandine"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/suit/roguetown/armor/brigandine/light
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/suit/roguetown/armor/brigandine/light/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zhaubergeon
+	name = "Corrupt Besilked Haubergeon"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/suit/roguetown/armor/chainmail/besilked
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/suit/roguetown/armor/chainmail/besilked/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zbpants
+	name = "Corrupt Brigandine Chausses"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/under/roguetown/brigandinelegs
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/under/roguetown/brigandinelegs/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zgorget
+	name = "Corrupt Gorget"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/neck/roguetown/gorget/steel
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/neck/roguetown/gorget/steel/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zcoif
+	name = "Corrupt Chain Coif"
+	description = "Reforge this armor in corrupted avantyne."
+	center_requirement = /obj/item/clothing/neck/roguetown/chaincoif/full
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/clothing/neck/roguetown/chaincoif/cult)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zspear
+	name = "Corrupt Spear"
+	description = "Reforge this weapon in corrupted avantyne."
+	center_requirement = /obj/item/rogueweapon/spear
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/rogueweapon/spear/zizo)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zglaive
+	name = "Corrupt Glaive"
+	description = "Reforge this weapon in corrupted avantyne."
+	center_requirement = /obj/item/rogueweapon/halberd/glaive
+	n_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/rogueweapon/halberd/glaive/zizo)
+	crafting_effects = TRUE
+
+/datum/ritual/weaponry/cult_zgreatsword
+	name = "Corrupt Greatsword"
+	description = "Reforge this weapon in corrupted avantyne."
+	center_requirement = /obj/item/rogueweapon/greatsword
+	e_req = /obj/item/ingot/steel/zizo
+	w_req = /obj/item/ingot/steel/zizo
+	outputs = list(/obj/item/rogueweapon/greatsword/zizo)
+	crafting_effects = TRUE

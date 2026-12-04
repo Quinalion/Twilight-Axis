@@ -12,6 +12,9 @@
 	var/islesser = TRUE
 	var/change_stats = TRUE
 	var/previous_special_role
+	var/datum/weakref/cult_body
+	var/datum/patron/previous_patron
+	var/datum/language_holder/granted_language_holder
 	var/triumphs_awarded = FALSE
 	var/list/cult_traits = list(TRAIT_CABAL, TRAIT_STEELHEARTED, TRAIT_VILLAIN, TRAIT_NOMOOD, TRAIT_BLOOD_RESISTANCE)
 
@@ -60,7 +63,11 @@
 	var/mob/living/target = mob_override || owner.current
 	if(!istype(target))
 		return
-	target.set_patron(/datum/patron/inhumen/zizo)
+	if(cult_body?.resolve() != target)
+		cult_body = WEAKREF(target)
+		previous_patron = target.patron
+	if(!istype(target.patron, /datum/patron/inhumen/zizo))
+		target.set_patron(/datum/patron/inhumen/zizo)
 	apply_zizo_aspect_traits(target)
 	if(target.cmode && target.client)
 		SSdroning.play_combat_music('sound/music/combat_cult.ogg', target.client)
@@ -69,7 +76,10 @@
 	add_antag_hud(antag_hud_type, antag_hud_name, target)
 	if(ishuman(target))
 		add_verb(target, cult_verbs())
-		target.grant_language(/datum/language/undead)
+		var/datum/language_holder/languages = target.get_language_holder()
+		if(languages.has_language(/datum/language/undead) != LANGUAGE_KNOWN)
+			languages.grant_language(/datum/language/undead)
+			granted_language_holder = languages
 		if(change_stats)
 			target.apply_status_effect(islesser ? /datum/status_effect/cult_lackey : /datum/status_effect/cult_leader)
 
@@ -83,6 +93,14 @@
 		if(change_stats)
 			target.remove_status_effect(islesser ? /datum/status_effect/cult_lackey : /datum/status_effect/cult_leader)
 		remove_antag_hud(antag_hud_type, target)
+	if(cult_body?.resolve() == target)
+		if(!QDELETED(granted_language_holder))
+			granted_language_holder.remove_language(/datum/language/undead)
+		granted_language_holder = null
+		if(previous_patron && istype(target?.patron, /datum/patron/inhumen/zizo))
+			target.set_patron(previous_patron)
+		previous_patron = null
+		cult_body = null
 	return ..()
 
 /datum/antagonist/zizocultist/proc/apply_training(mob/living/carbon/human/target)

@@ -1,6 +1,6 @@
 /mob/living/carbon/human/proc/communicate()
 	set name = "Communicate with Cult"
-	set category = "ZIZO"
+	set category = "RoleUnique.Cleric"
 	if(!is_zizo_cult_member(src) || stat >= UNCONSCIOUS || !can_speak_vocal())
 		return
 	var/message = tgui_input_text(src, "What will you tell the cult?", "Cult Communion", max_length = MAX_MESSAGE_LEN)
@@ -16,13 +16,13 @@
 
 /mob/living/carbon/human/proc/cultist_number()
 	set name = "Number of Cultists"
-	set category = "ZIZO"
+	set category = "RoleUnique.Cleric"
 	if(mind && is_zizocultist(mind) && stat < UNCONSCIOUS)
 		to_chat(src, span_notice("[length(SSmapping.retainer.cultists)] souls are sworn to the cult."))
 
 /mob/living/carbon/human/proc/ascension_check()
 	set name = "Ascension Check"
-	set category = "ZIZO"
+	set category = "RoleUnique.Cleric"
 	if(!mind || !is_zizocultist(mind) || stat >= UNCONSCIOUS)
 		return
 	var/mob/living/carbon/human/sacrifice = get_zizo_ascension_sacrifice()
@@ -31,7 +31,7 @@
 
 /mob/living/carbon/human/proc/release_minion()
 	set name = "Release Lackey"
-	set category = "ZIZO"
+	set category = "RoleUnique.Cleric"
 	if(!mind || !is_zizocultist(mind) || stat >= UNCONSCIOUS)
 		return
 	var/list/candidates = list()

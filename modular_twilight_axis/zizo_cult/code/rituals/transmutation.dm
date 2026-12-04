@@ -51,3 +51,9 @@
 	to_chat(recipient, span_notice("A voice threads through my thoughts: [html_encode(message)]"))
 	log_telepathy("[key_name(user)] sent a ritual message to [key_name(recipient)]: [message]")
 	return TRUE
+
+/obj/item/soap/cult
+	name = "accursed soap"
+	desc = "It is pulsating."
+	color = LIGHT_COLOR_BLOOD_MAGIC
+	uses = 1000
