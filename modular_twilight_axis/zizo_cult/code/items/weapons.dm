@@ -1,21 +1,19 @@
-/obj/item/rogueweapon/zizo/neant
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo
 	name = "corrupted avantyne scythe"
 	desc = "A scythe of corrupted avantyne, fitted with a long chain. Its purple blade can extract lux and fire profane projectiles."
 	icon_state = "neant"
 	icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi'
 	drop_sound = 'modular_twilight_axis/zizo_cult/sound/blade_drop.ogg'
-	slot_flags = ITEM_SLOT_BACK
 	resistance_flags = FIRE_PROOF
-	dropshrink = 0.75
 	max_blade_int = 200
 	max_integrity = 400
-	possible_item_intents = list(/datum/intent/spear/cut/oneh)
-	gripped_intents = list(/datum/intent/spear/cut/bardiche/cult, /datum/intent/spear/cut/bardiche/cleave, /datum/intent/spear/bash, /datum/intent/shoot/neant)
+	possible_item_intents = list(/datum/intent/spear/cut/oneh, SPEAR_BASH)
+	gripped_intents = list(/datum/intent/spear/cut/bardiche/cult, /datum/intent/spear/cut/bardiche/cleave, SPEAR_BASH, /datum/intent/shoot/neant)
 	thrown_bclass = BCLASS_CUT
 	blade_dulling = DULLING_BASHCHOP
 	wdefense = 8
-	force = 28
-	force_wielded = 38
+	force = 25
+	force_wielded = 40
 	throwforce = 25
 	minstr = 13
 	sellprice = 0
@@ -31,7 +29,7 @@
 /datum/intent/spear/cut/bardiche/cleave/cult
 	penfactor = PEN_MEDIUM
 
-/obj/item/rogueweapon/zizo/neant/getonmobprop(tag)
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/getonmobprop(tag)
 	. = ..()
 	if(tag)
 		switch(tag)
@@ -42,19 +40,19 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/obj/item/rogueweapon/zizo/neant/Initialize(mapload, ...)
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/Initialize(mapload, ...)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "NEANT")
 
-/obj/item/rogueweapon/zizo/neant/get_examine_highlight_status()
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/get_examine_highlight_status()
 	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_WEAPON)
 
-/obj/item/rogueweapon/zizo/neant/attack(mob/living/M, mob/living/user)
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/attack(mob/living/M, mob/living/user)
 	if(user.used_intent.tranged)
 		return
 	return ..()
 
-/obj/item/rogueweapon/zizo/neant/afterattack(atom/target, mob/living/user, proximity_flag, click_parameters)
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/afterattack(atom/target, mob/living/user, proximity_flag, click_parameters)
 	. = ..()
 	if(!HAS_TRAIT(user, TRAIT_CABAL) || !istype(user.patron, /datum/patron/inhumen/zizo))
 		return
@@ -96,7 +94,7 @@
 		H.adjustBruteLoss(20)
 		visible_message(user, span_notice("The blade of [src] draws the lux from [target]!"))
 
-/obj/item/rogueweapon/zizo/neant/proc/handle_magick(mob/living/user, atom/target)
+/obj/item/rogueweapon/halberd/bardiche/scythe/zizo/proc/handle_magick(mob/living/user, atom/target)
 	if(!COOLDOWN_FINISHED(src, fire_projectile))
 		return
 	var/client/client = user.client
@@ -168,7 +166,7 @@
 	icon_state = "sabre"
 	max_blade_int = 300
 	max_integrity = 300
-	force = 26
+	force = 23
 	smeltresult = /obj/item/ingot/steel/zizo
 
 /obj/item/rogueweapon/sword/sabre/zizo/Initialize(mapload, ...)
@@ -182,10 +180,10 @@
 /obj/item/rogueweapon/huntingknife/idagger/steel/cursed
 	name = "corrupted avantyne dagger"
 	desc = "A dagger of corrupted avantyne. Its blade can be coated with poison."
-	force = 23
+	force = 25
 	max_blade_int = 250
 	max_integrity = 200
-	wdefense = 6
+	wdefense = 5
 	icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon32.dmi'
 	icon_state = "dagger"
 	smeltresult = /obj/item/ingot/steel/zizo
@@ -237,8 +235,7 @@
 	max_integrity = 320
 	special = /datum/special_intent/ground_smash/cult
 	force = 25
-	force_wielded = 32
-
+	force_wielded = 30
 
 /datum/special_intent/ground_smash/cult
 	requires_wielding = TRUE
@@ -283,7 +280,6 @@
 	smeltresult = /obj/item/ingot/steel/zizo
 	special = /datum/special_intent/zizo_soul_piercer
 
-
 /obj/item/rogueweapon/spear/zizo/Initialize(mapload, ...)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SPEAR")
@@ -318,12 +314,11 @@
 	icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi'
 	icon_state = "Zglaive"
 	force = 20
-	force_wielded = 35
-	wdefense = 7
+	force_wielded = 30
+	wdefense = 5
 	max_blade_int = 400
 	smeltresult = /obj/item/ingot/steel/zizo
 	special = /datum/special_intent/zizo_reaping_crescent
-
 
 /obj/item/rogueweapon/halberd/glaive/zizo/Initialize(mapload, ...)
 	. = ..()
@@ -337,8 +332,8 @@
 	desc = "A massive two-handed sword of corrupted avantyne, reforged in the name of Zizo."
 	icon = 'modular_twilight_axis/zizo_cult/icons/obj/weapon64.dmi'
 	icon_state = "zgtsword"
-	force = 18
-	force_wielded = 42
+	force = 15
+	force_wielded = 40
 	wdefense = 6
 	minstr = 10
 	max_blade_int = 400
@@ -425,7 +420,7 @@
 	sfx_post_delay = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
 	respect_adjacency = FALSE
 	delay = 0.5 SECONDS
-	cooldown = 45 SECONDS
+	cooldown = 20 SECONDS
 	stamcost = 15
 	var/dam
 
@@ -452,7 +447,8 @@
 			continue
 		apply_generic_weapon_damage(L, dam, "stab", get_aimed_zone(L), bclass = BCLASS_STAB, no_pen = TRUE)
 		if(!QDELETED(L))
-			L.apply_slowdown(2 SECONDS)
+			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 2 SECONDS)
+			L.apply_slowdown(3 SECONDS)
 	..()
 
 /datum/special_intent/zizo_reaping_crescent
