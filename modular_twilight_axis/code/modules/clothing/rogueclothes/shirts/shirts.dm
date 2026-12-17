@@ -684,3 +684,29 @@
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
+
+/obj/item/clothing/suit/roguetown/shirt/dress/elven_dress
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
+	name = "woad elven dress"
+	desc = "A flowing dress of living bark-fibre and leaf, woven by the same \
+	druidic song that binds woad elven maille. Thin enough to dance in, yet it \
+	stiffens against crushing blows and thrusts. It looks like only Elves can \
+	fit in it."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/shirts.dmi'
+	icon_state = "welfdress"
+	item_state = "welfdress"
+	allowed_race = list(/datum/species/elf/wood, /datum/species/human/halfelf, /datum/species/elf/dark)
+	sleevetype = null
+	sleeved = null
+	r_sleeve_status = SLEEVE_NOMOD
+	l_sleeve_status = SLEEVE_NOMOD
+	body_parts_covered = CHEST|GROIN|VITALS|LEGS
+	armor = ARMOR_BLACKOAK
+	armor_class = ARMOR_CLASS_LIGHT
+	max_integrity = ARMOR_INT_CHEST_LIGHT_BASE
+	blocksound = SOFTHIT
+	sewrepair = FALSE
+	anvilrepair = /datum/skill/craft/carpentry
+	smeltresult = /obj/item/rogueore/coal
+	sellprice = 40

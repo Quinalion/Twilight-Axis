@@ -98,3 +98,11 @@
 	gripped_intents = list(/datum/intent/sword/cut/zwei, /datum/intent/sword/thrust/zwei, /datum/intent/sword/cut/zwei/cleave, /datum/intent/sword/cut/zwei/sweep)
 	alt_grips = list(/datum/alt_grip/mordhau/greatsword, /datum/alt_grip/halfsword/greatsword)
 	special = /datum/special_intent/wave_swing/greatsword
+
+/obj/item/rogueweapon/greatsword/elfgsword/elvish
+	name = "elvish kriegmesser"
+	desc = "A long war-knife of the Black Oak, its blade quenched in the sap of \
+	the eldest trees and its grip wound in the tanned hide of trespassers. \
+	Light as a falling leaf in a kinsman's hands, it was made for one purpose: \
+	to clear the old woods of the False Crown's settlers, root and branch."
+	icon = 'modular_twilight_axis/icons/roguetown/weapons/swords64.dmi'

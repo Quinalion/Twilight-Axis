@@ -263,3 +263,12 @@
 	icon = 'modular_twilight_axis/icons/roguetown/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
 	icon_state = "miragefen_rogue"
+
+/obj/item/clothing/mask/rogue/shepherd/forrestermask
+	name = "forrester halfmask"
+	desc = "A halfmask of dyed leaf-cloth, worn by the woad elves to hide their \
+	faces among the boughs."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/masks.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
+	icon_state = "forestmask"
+	item_state = "forestmask"

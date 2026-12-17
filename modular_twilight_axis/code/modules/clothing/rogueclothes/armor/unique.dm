@@ -16,3 +16,15 @@
 	icon_state = "yoheisuit"
 	armor = ARMOR_BRIGANDINE
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 25
+
+/obj/item/clothing/suit/roguetown/armor/manual/emote/wardancer
+	name = "wardancer's warpaint"
+	desc = "Swirling sigils of the old woods, painted in sap and ash. \
+	Wild magic courses through them, hardening the skin against blows. \
+	</br>The dance renews them."
+	slot_flags = ITEM_SLOT_ARMOR
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
+	repair_emotes = list("dance" = 'sound/magic/haste.ogg')
+	repairmsg_end = "The warpaint glows with renewed vigor!"
+	repairmsg_continue = "The sigils knit themselves back together."

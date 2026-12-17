@@ -204,6 +204,26 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/warmaster
 	name = "woad elven great barbute"
 	desc = "Bound from the dark heartwood of ancient Black Oaks and shaped by blood-rituals, this helm is noticeably heavier and far more imposing than standard forest armor. Thick, iron-hard roots coil around the brow like a jagged crown, absorbing crushing blows that would splinter lesser wood. It does not merely guard its bearer—it commands the wrath of the woods."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/special/race_armor.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/special/onmob/race_armor.dmi'
+	icon_state = "welfhead_warmaster"
+	item_state = "welfhead_warmaster"
+	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
+
+/obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/thorns
+	name = "woad elven thorncrown"
+	desc = "A crown of black oak thorns grown thick across the brow and eyes. \
+	The living briars part before its bearer's gaze, yet close like iron \
+	against any blade or finger seeking them."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	bloody_icon = 'icons/effects/blood.dmi'
+	icon_state = "welfthorns"
+	item_state = "welfthorns"
+	flags_inv = null
+	flags_cover = HEADCOVERSEYES
+	block2add = null
+	armor_class = ARMOR_CLASS_LIGHT
 	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/legion

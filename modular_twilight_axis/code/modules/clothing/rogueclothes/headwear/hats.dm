@@ -361,3 +361,21 @@
 	icon_state = "hrthat"
 	item_state = "hrthat"
 	color = null
+
+/obj/item/clothing/head/roguetown/roguehood/forresterhood
+	name = "forrester hood"
+	desc = "A deep hood of woven leaf and bark-fibre, slit so the long ears of its \
+	wearer stay free to hear the forest. Druidic song has toughened it well \
+	beyond common leather."
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/head.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/head.dmi'
+	icon_state = "foresthood"
+	item_state = "foresthood"
+	color = null
+	blocksound = SOFTHIT
+	break_sound = 'sound/foley/cloth_rip.ogg'
+	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	body_parts_covered = NECK|HEAD|HAIR|EARS
+	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
+	armor = ARMOR_LEATHER
+	max_integrity = ARMOR_INT_HELMET_HARDLEATHER

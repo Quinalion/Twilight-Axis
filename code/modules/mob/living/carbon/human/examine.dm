@@ -887,10 +887,12 @@
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
 		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
 		. += deadite_examine()
+		. += blackoak_examine(user, FALSE) // TA EDIT
 		. += get_ssd_examine_text(m3)
 	else if(obscure_name) // TA EDIT
 		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
 		. += deadite_examine()
+		. += blackoak_examine(user, FALSE) // TA EDIT
 		. += get_ssd_examine_text(m3)
 	else
 		on_examine_face(user)
@@ -1106,6 +1108,8 @@
 				var/mob/living/carbon/human/viewer = user
 				if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
 					. += span_smallred("Destitute..")
+
+		. += blackoak_examine(user, TRUE) // TA EDIT
 
 		if(src.job in GLOB.church_positions)
 			. += span_notice("A member of the Church of the Ten.")

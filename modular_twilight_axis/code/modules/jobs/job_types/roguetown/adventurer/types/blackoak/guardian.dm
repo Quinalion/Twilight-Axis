@@ -6,14 +6,16 @@
 	outfit = /datum/outfit/job/roguetown/blackoak/guardian
 	category_tags = list(CTAG_BLACKOAK)
 	cmode_music = 'sound/music/combat_blackoak.ogg'
+	subclass_choices = list(
+		/datum/class_choice/blackoak_cell_guardian_weapon,
+	)
 	subclass_languages = list(/datum/language/elvish)
 	traits_applied = list(TRAIT_MEDIUMARMOR)
 	subclass_stats = list(
-		STATKEY_STR = 3,
+		STATKEY_STR = 2,
 		STATKEY_WIL = 2,
 		STATKEY_CON = 2,
-		STATKEY_PER = 2,
-		STATKEY_INT = 1
+		STATKEY_PER = 1,
 	)
 	subclass_skills = list(
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
@@ -37,11 +39,10 @@
 /datum/outfit/job/roguetown/blackoak/guardian/pre_equip(mob/living/carbon/human/H)
 	..()
 	H.adjust_blindness(-3)
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/elven_plate
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-	beltl = /obj/item/rogueweapon/huntingknife/idagger/silver/elvish
+	beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish
 	beltr = /obj/item/flashlight/flare/torch
 	shoes = /obj/item/clothing/shoes/roguetown/boots/elven_boots
 	cloak = /obj/item/clothing/cloak/forrestercloak
@@ -55,23 +56,31 @@
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,
 		/obj/item/flashlight/flare/torch/lantern/prelit = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
-		/obj/item/rogueweapon/huntingknife/idagger/silver/elvish = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/elvish = 1,
 		)
 
-/datum/outfit/job/roguetown/blackoak/guardian/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Elvish Glaive", "Elvish Curveblade", "Elvish Longsword", "Elvish Saber")
-	var/weapon_choice = input(H, "Choose your WEAPON.", "FOR THE OAKS AND THE PEAKS.") as anything in weapons
-	switch(weapon_choice)
-		if("Elvish Glaive")
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/halberd/glaive/elvish/silver)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Elvish Curveblade")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/greatsword/elvish)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
-		if("Elvish Longsword")
-			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/sword/long/elvish)
-			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BACK_R, TRUE)
+/datum/class_choice/blackoak_cell_guardian_weapon
+	name = "Weapon"
+	desc = "FOR THE OAKS AND THE PEAKS."
+	options = list(
+		"Elvish Glaive" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/halberd/glaive/elvish/silver,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Elvish Curveblade" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/greatsword/elvish,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Elvish Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/long/elvish,
+			"backr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+		"Elvish Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/elf,
+			"backr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)
