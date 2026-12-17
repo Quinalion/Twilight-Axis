@@ -271,7 +271,7 @@
 			user.say("Let foes of justice face my might!")
 			if(!do_after(user, 3 SECONDS))
 				return
-			user.say("Ravox, guide my hand in righteous fight!")
+			user.say(user.regionalize_miracle_invocation("Ravox, guide my hand in righteous fight!")) // TA EDIT
 			playsound(loc, 'sound/magic/holyshield.ogg', 80, FALSE, -1)
 			ravoxvow(target)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
@@ -718,7 +718,7 @@
 	var/obj/upgraded_rune_type = /obj/structure/active_abyssor_rune/greater
 
 /obj/item/abyssal_marker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "Оно раскалывает барьер между реальностью и КОШМАРОМ") // TA EDIT
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "Оно раскалывает барьер между реальностью и КОШМАРОМ")) // TA EDIT
 
 /obj/item/abyssal_marker/volatile
 	name = "volatile abyssal marker"
@@ -737,7 +737,7 @@
 	upgraded_rune_type = null
 
 /obj/item/abyssal_marker/tidal/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "It shatters the barrier between reality and NIGHTMARE")
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, "It shatters the barrier between reality and NIGHTMARE"))
 
 /obj/item/abyssal_marker/volatile/Initialize(mapload)
 	. = ..()
@@ -1277,9 +1277,14 @@
 	if(HAS_TRAIT(target, TRAIT_IRONMAN))
 		target.apply_status_effect(/datum/status_effect/debuff/integrity_rig, 11 MINUTES)
 		target.visible_message(span_danger("[target] is looking on the verge of exploding again! Their core may need an extra whack from a hammer."))
-	target.add_stress(/datum/stressevent/necrarevive)
 	src.coinslot -= 1 // -1 coin, please insert more coins.
-	user.apply_status_effect(/datum/status_effect/debuff/ritesexpended) // only after a successful revive
+	apply_toll_revival_effects(target, user)
+
+/obj/structure/ritualcircle/necra/proc/apply_toll_revival_effects(mob/living/target, mob/living/user)
+	if(!GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival"))
+		target.add_stress(/datum/stressevent/necrarevive)
+	if(!GLOB.church_devotion?.has_fragmented_upgrade(user.patron, "revival_2"))
+		user.apply_status_effect(/datum/status_effect/debuff/ritesexpended) // only after a successful revive
 
 /obj/structure/ritualcircle/necra/proc/undermaidenbargain(src)
 	var/ritualtargets = view(7, loc)
@@ -1548,15 +1553,15 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			if(!weapon_choice)
 				return // TA EDIT END
 
-			user.say("ZIZO! ZIZO! DAME OF PROGRESS!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! DAME OF PROGRESS!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage4.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! HEED MY CALL!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! HEED MY CALL!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage2.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! ARMS TO SLAY THE IGNORAAAAANT!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! ARMS TO SLAY THE IGNORAAAAANT!!")) // TA EDIT
 			if(!do_after(user, 5 SECONDS))
 				return
 			icon_state = "zizo_active"
@@ -1575,15 +1580,15 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		if("Chant of Insight") //+2 int and perfect nitevision, at the price of sunlight sensitivity
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! DAME OF PROGRESS!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! DAME OF PROGRESS!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage4.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! HEED MY CALL!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! HEED MY CALL!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage2.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! TRUTH TO A WORLD OF IGNORAANCE!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! TRUTH TO A WORLD OF IGNORAANCE!!")) // TA EDIT
 			icon_state = "zizo_active"
 			to_chat(user,span_cultsmall("Her Inzanity, although incomprehensible to the ignorant, is invaluable to the enlightened. Her darkness now guides you, for the light now spurns you."))
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
@@ -1597,15 +1602,15 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 		if("Progressive Trance") //Jack of all trades
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! DAME OF PROGRESS!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! DAME OF PROGRESS!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage4.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! HEED MY CALL!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! HEED MY CALL!!")) // TA EDIT
 			playsound(user, 'sound/misc/carriage2.ogg', 100, FALSE, -1)
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("ZIZO! ZIZO! PROGRESS AT AAANY COST!!")
+			user.say(user.regionalize_miracle_invocation("ZIZO! ZIZO! PROGRESS AT AAANY COST!!")) // TA EDIT
 			icon_state = "zizo_active"
 			to_chat(user,span_cultsmall("Her Inzanity, although incomprehensible to the ignorant, is invaluable to the enlightened. Her hands guide your mynd and dreamed talent to rapidly Progress."))
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
@@ -2218,7 +2223,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			ADD_TRAIT(target, TRAIT_NOPAIN, TRAIT_RITUAL)
 			ADD_TRAIT(target, TRAIT_DODGEEXPERT, TRAIT_RITUAL)
-			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
+			var/is_heretic = istype(user.mind?.picked_advclass, /datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman || /datum/advclass/wretch/heretic/monk)// TA EDIT - ORIGINAL: ,.../datum/advclass/wretch/heretic || /datum/advclass/wretch/heretic/spy || /datum/advclass/gnoll/shaman)
 			if(is_heretic)
 				user.apply_status_effect(/datum/status_effect/debuff/armamentrites)
 			baothaarmaments(target)
@@ -2237,7 +2242,7 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			user.say("Grant me the bliss, grant me the rush!")
 			if(!do_after(user, 3 SECONDS))
 				return FALSE
-			user.say("Baotha, fill my cup with endless mirth!")
+			user.say(user.regionalize_miracle_invocation("Baotha, fill my cup with endless mirth!")) // TA EDIT
 			playsound(loc, 'sound/misc/evilevent.ogg', 100, FALSE, -1)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
 			user.apply_status_effect(/datum/status_effect/joybringer)

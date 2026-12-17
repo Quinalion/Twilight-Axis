@@ -157,9 +157,12 @@ GLOBAL_LIST_EMPTY(displaced_souls)
 	var/mob/living/carbon/human/possessor		// original body of the player possessing us
 	var/datum/hag_identity/original_identity	// we use this to store voice color and descriptor, nothing more
 	var/datum/devotion/vessel_devotion			// storing this, because the possessor can have devotion and in that case we transfer it over
+	var/datum/patron/vessel_regional_patron // TA EDIT
+	var/vessel_patron_culture // TA EDIT
 	var/datum/patron/vessel_patron				// ditto
 	var/datum/skill_holder/archived_skills		// why are minds like this
-	var/vessel_skills							// tells us whose skills these actually are
+	var/datum/skill_holder/vessel_skills		// tells us whose skills these actually are
+	var/datum/component/possessed_item/curse	// if this soul originated from a possessed item, we need to store this
 
 /mob/dead/observer/eye/screye/displaced_soul/Initialize(mapload)
 	. = ..()
@@ -481,7 +484,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		remove_verb(client, GLOB.ghost_verbs)
 	client?.init_verbs()
 	SStgui.on_transfer(src, mind.current) // Transfer NanoUIs.
-	mind.current.key = key
+	var/mob/body = mind.current
+	body.key = key
+	var/area/body_area = get_area(body)
+	if(body_area && body.stat != DEAD)
+		body_area.reconnect_game(body)
 	return TRUE
 
 /mob/dead/observer/returntolobby(modifier as num)
