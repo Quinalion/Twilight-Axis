@@ -84,4 +84,9 @@
 			"r_hand" = /obj/item/rogueweapon/sword/long/elvish,
 			"backl" = /obj/item/rogueweapon/scabbard/sword,
 		),
+		"Elvish Sabre" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/sword/sabre/elf,
+			"backl" = /obj/item/rogueweapon/scabbard/sword,
+		),
 	)
