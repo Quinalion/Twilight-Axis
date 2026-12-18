@@ -264,6 +264,16 @@
 	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
 	icon_state = "miragefen_rogue"
 
+/obj/item/clothing/mask/rogue/facemask/steel/shadowfacemask/shadowjawmask
+	name = "anthraxi jawmask"
+	desc = "A half-mask of blackened steel, its teeth cut into a grin. Some wish to be recognized only by their work."
+	block2add = null
+	armor = ARMOR_PLATE
+	max_integrity = ARMOR_INT_MASK_IRON
+	icon = 'modular_twilight_axis/icons/roguetown/clothing/masks.dmi'
+	mob_overlay_icon = 'modular_twilight_axis/icons/roguetown/clothing/onmob/masks.dmi'
+	icon_state = "shadowjawmask"
+
 /obj/item/clothing/mask/rogue/shepherd/forrestermask
 	name = "forrester halfmask"
 	desc = "A halfmask of dyed leaf-cloth, worn by the woad elves to hide their \
